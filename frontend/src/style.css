@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{font:16px/1.5 "Segoe UI",sans-serif;color:#112844;background:#f3f6fa}
+main{display:grid;grid-template-columns:46% 54%;min-height:100dvh;background:white}
+aside,header{background:#0a2139;color:white;padding:5vh 5vw}
+aside{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at center,#114558,transparent 70%),#091f38}
+strong,h3,button,header,.event{display:flex;align-items:center;gap:10px}
+strong{font-size:22px;letter-spacing:-.7px}
+strong svg,aside small{color:#61e2ca}
+.radar{width:min(50vh,95%);margin:12px auto;stroke:#397083;fill:none}
+.radar svg{display:block;width:100%}
+h1,h2,h3{margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(32px,3vw,52px);overflow-wrap:anywhere}
+h2{font-size:34px;margin-top:16px}
+h3{font-size:22px;margin-bottom:16px}
+section{display:grid;place-items:center;padding:32px}
+section article{width:min(100%,380px)}
+article>svg,h3 svg,.content>small{color:#00796f}
+p,footer,small,time{color:#58697d;margin:4px 0 24px}
+aside small,.content>small{font-size:12px;font-weight:bold;letter-spacing:.16em}
+label{display:block;font-weight:600;font-size:14px;margin:20px 0}
+input,button{font:inherit;border-radius:8px;width:100%;padding:14px}
+input{margin-top:7px;border:1px solid #cad3df;font-weight:400;font-size:16px}
+input:focus{outline:2px solid #088276}
+button{border:0;cursor:pointer;color:white;background:#006e65;justify-content:center;font-weight:600}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.65}
+button svg{width:20px}
+.field{position:relative;display:block}
+.field input{padding-right:54px}
+.field button,header button{width:auto;background:transparent}
+.field button{position:absolute;right:0;bottom:1px;color:#526477}
+footer{font-size:13px;border-top:1px solid #e0e7ef;margin:32px 0 0;padding-top:18px}
+header,.event{justify-content:space-between;padding:12px 5vw}
+.content{max-width:1150px;margin:48px auto;padding:0 24px}
+.columns{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:start;margin-top:26px}
+.columns article{background:white;border:1px solid #dde5ed;padding:28px;border-radius:14px;overflow-wrap:anywhere}
+.event{padding:14px 0;border-top:1px solid #e5eaf1}
+.event small,time{display:block;margin:0;font-size:13px}
+form small{display:block}
+[role=status]{color:#854516}
+@media(max-width:760px){
+main,.columns{grid-template-columns:1fr}
+main{grid-template-rows:auto 1fr}
+aside{padding:22px 7vw}
+.radar,aside div:last-child{display:none}
+header button{padding:8px}
+strong{font-size:19px}
+.content{margin:26px auto;padding:0 14px}
+.columns article{padding:20px}
+}

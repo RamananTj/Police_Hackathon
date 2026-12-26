@@ -1,0 +1,32 @@
+name: precinctpulse
+services:
+  db:
+    image: docker.io/library/mysql:8.4
+    environment:
+      MYSQL_DATABASE: precinctpulse
+      MYSQL_USER: pulse
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run setup.ps1}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  app:
+    image: localhost/precinctpulse:local
+    build:
+      context: .
+      dockerfile: Containerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Pulse: "Server=db;Database=precinctpulse;User ID=pulse;Password=${DB_PASSWORD}"
+      JWT_KEY: ${JWT_KEY:?Run setup.ps1}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run setup.ps1}
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  data:

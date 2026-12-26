@@ -1,0 +1,10 @@
+.tools/
+.env
+**/bin/
+**/obj/
+node_modules/
+dist/
+.vs/
+*.user
+*.log
+.playwright-cli/
