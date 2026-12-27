@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using PrecinctPulse.AI;
 using PrecinctPulse.Application;
 using PrecinctPulse.Domain;
 using PrecinctPulse.Infrastructure;
@@ -11,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 var services = builder.Services;
 services.AddControllers();
+services.AddLocalAI(config);
 if (builder.Environment.IsDevelopment())
 {
     services.AddCors(options => options.AddPolicy("LocalVite", policy => policy

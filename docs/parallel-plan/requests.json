@@ -1,0 +1,5 @@
+[
+  {"version":1,"analysisId":"A001","complaintId":"C001","crimeAdditionalInformation":"The recruiter at https://jobs.example asked for a fee via UPI to training@demo.","suspectDetails":"jobs.example","evidence":[],"history":[]},
+  {"version":1,"analysisId":"A002","complaintId":"C002","crimeAdditionalInformation":"I was promised a job after paying a registration fee to UPI ID training@demo.","suspectDetails":"","evidence":[],"history":[{"complaintId":"C001","type":"upi","value":"training@demo"}]},
+  {"version":1,"analysisId":"A003","complaintId":"C003","crimeAdditionalInformation":"I received a call but could not see the number.","suspectDetails":"","evidence":[],"history":[]}
+]

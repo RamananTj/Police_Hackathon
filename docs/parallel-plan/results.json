@@ -1,0 +1,25 @@
+[
+  {
+    "version":1,"analysisId":"A001","complaintId":"C001","status":"completed","errors":[],
+    "indicators":[
+      {"type":"url","value":"https://jobs.example","source":"crimeAdditionalInformation","quote":"https://jobs.example"},
+      {"type":"domain","value":"jobs.example","source":"suspectDetails","quote":"jobs.example"},
+      {"type":"upi","value":"training@demo","source":"crimeAdditionalInformation","quote":"UPI to training@demo"}
+    ],
+    "matches":[],"flags":[],"websiteType":null,"fraudType":"Suspected job fraud","confidence":0.8,
+    "summary":"The complaint describes a recruiter requesting a fee. Website content has not been verified."
+  },
+  {
+    "version":1,"analysisId":"A002","complaintId":"C002","status":"completed","errors":[],
+    "indicators":[{"type":"upi","value":"training@demo","source":"crimeAdditionalInformation","quote":"UPI ID training@demo"}],
+    "matches":[{"complaintId":"C001","type":"upi","value":"training@demo"}],
+    "flags":[{"code":"REPEATED_UPI","reason":"The same UPI ID appears in C001 and C002.","evidenceRefs":["C001","C002"]}],
+    "websiteType":null,"fraudType":"Suspected job fraud","confidence":0.85,
+    "summary":"The complaint describes a job registration fee. A shared payment identifier warrants review."
+  },
+  {
+    "version":1,"analysisId":"A003","complaintId":"C003","status":"completed","errors":[],
+    "indicators":[],"matches":[],"flags":[],"websiteType":null,"fraudType":null,"confidence":null,
+    "summary":"The complaint provides no phone number or other identifier."
+  }
+]

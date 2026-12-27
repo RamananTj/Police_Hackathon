@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/backend/">
+    <Project Path="backend/PrecinctPulse.AI/PrecinctPulse.AI.csproj" />
     <Project Path="backend/PrecinctPulse.API/PrecinctPulse.API.csproj" />
     <Project Path="backend/PrecinctPulse.Application/PrecinctPulse.Application.csproj" />
     <Project Path="backend/PrecinctPulse.Domain/PrecinctPulse.Domain.csproj" />

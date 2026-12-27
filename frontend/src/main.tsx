@@ -1,3 +1,4 @@
+import { LocalSummary } from './LocalSummary'
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ShieldCheck, ArrowRight, LogOut, UserPlus, Eye, EyeOff, History, LockKeyhole } from 'lucide-react'
@@ -104,6 +105,7 @@ function App() {
     <header><Brand/><button onClick={logout}><LogOut/> Sign out</button></header>
     <div className="content">
       <small>{workspace.role.toUpperCase()}</small><h1>Welcome, {workspace.username}</h1>
+      <LocalSummary apiBase={apiBase} token={token}/>
       <div className="columns">
         <article><h3><History/> {workspace.accountCount ? 'Recent activity' : 'Your activity'}</h3>
           {workspace.events.map(event => <div className="event" key={event.id}>
